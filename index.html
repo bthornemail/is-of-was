@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <script src="//cdn.jsdelivr.net/npm/eruda"></script>
+    <script>eruda.init();</script>
+    <title>Godd Is ____?</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <fieldset id="state-field">
+      <label for="god-is-vertical-meter">Known
+	<meter id="god-is-vertical-meter"
+	       min="2" max="128"
+	       low="8" high="64"
+	       optimal="32" value="12"></meter>
+      </label>
+      <label for="god-is-vertical-meter">Status
+	<progress id="god-is-vertical-meter" max="100" aria-label="Content loading…" ></progress>
+      </label>
+      <label for="god-is--horizontal-meter">Unknown
+	<meter id="god-is--horizontal-meter"
+	       min="2" max="128"
+	       low="8" high="64"
+	       optimal="32" value="12"></meter>
+      </label>
+    </fieldset>
+    <header aria-busy="true" aria-describedby="progress-bar">
+
+      <h1>God Is ____?</h1>
+      <p>A device to map descriptions of the word God
+	<output id="value"></output>
+      </p>
+    </header>
+
+    <main>      
+      <button commandfor="range-dialog" command="show-modal">Scale</button>
+      <canvas width="320" height="80" data-full-height="160" ></canvas>
+      <input type="url"/>
+      
+      <button commandfor="inner-dialog" command="show-modal">Inner</button>
+      
+      <button commandfor="outer-dialog" command="show-modal">Outer</button>
+    </main>
+
+    <div id="app"></div>
+    <ul id="messages"></ul>
+    <datalist id="moments">
+      <option value="0" label="min"></option>
+      <option value="16" label="max"></option>
+      <option value="32" label="low"></option>
+      <option value="64" label="high"></option>
+      <option value="128" label="optimal"></option>
+    </datalist>
+
+    <form action="" name="compass-form" id="compass-form">
+      <button id="north-button"
+	      name="north-button"
+	      type="button">North</button>
+      <button id="west-button"
+	      name="west-button"
+	      type="button">West</button>
+      <button id="east-button"
+	      name="east-button"
+	      type="button">East</button>
+      <button id="south-button"
+	      name="south-button"
+	      type="button">South</button>
+      <select id="compass-select">
+	<option>First</option>
+	<option>Second</option>
+	<option>Third</option>
+	<option>Fourth</option>
+	<option>Fifth</option>
+      </select>
+    </form>
+    <form id="form" action="">
+      <button type="button" id="open-button"
+	      command="show-modal" commandfor="canvas-dialog">Open</button>
+      <input id="message-input" autocomplete="off" />
+      <button id="message-button">Send</button>
+    </form>
+
+    
+    <dialog id="canvas-dialog">
+      <canvas width="320" height="640"></canvas>
+      <button commandfor="canvas-dialog" command="close">Close</button>
+    </dialog>
+    
+    
+    <dialog id="outer-dialog"> 
+      <video id="context-video" controls>
+	<!-- <source src="/shared-assets/videos/sintel-short.webm" type="video/webm" /> -->
+	<source src="/media/placeholder.mp4" type="video/mp4" />
+	<track
+	  kind="subtitles"
+	  src="/media/placeholder.mp4"
+	  srclang="en"
+	  label="English" />
+	<track
+	  kind="subtitles"
+	  src="/media/placeholder.mp4"
+	  srclang="de"
+	  label="Deutsch" />
+	<track
+	  kind="subtitles"
+	  src="/media/placeholder.mp4"
+	  srclang="es"
+	  label="Español" />
+      </video>
+      <button id="control-button"  data-context="home" role="guest" aria-checked="false" command="show-modal" commandFor="control-surface">
+	<span>Views</span> 
+      </button>
+      <button commandfor="outer-dialog" command="close">Close</button>
+    </dialog>
+    <dialog id="inner-dialog">
+      <audio id="context-audio" src="/media/placeholder.mp3"></audio>
+
+      <label for="panner">Pan</label>
+      <input type="range" id="panner" min="-1" max="1" value="0" step="0.01" />
+
+      <label for="gain">Gain</label>
+      <input id="gain" type="range" id="volume" min="0" max="2" value="1" step="0.01" />
+      <div id="controls">
+	<button id="context-button"  data-playing="false" role="switch" aria-checked="false">
+	  <span>Play/Pause</span>
+	</button>
+	
+	<button commandfor="inner-dialog" command="close">Close</button>
+    </dialog>
+    
+    <dialog id="control-surface">
+      <article>
+	<h2>Main</h2>
+	<section>
+	  <canvas id="c1" width="160" height="96"></canvas>
+	</section>	    
+	<section>
+	  <canvas id="main-control-canvas" width="160" height="96"></canvas>
+	</section>
+      </article>
+      <article>
+	<h2>Worker</h2>
+	<section>
+	  <canvas id="c2" width="160" height="96"></canvas>
+	</section>
+	<section>
+	  <canvas id="worker-control-canvas" width="160" height="96"></canvas>
+	</section>
+      </article>
+      <button id="control-button"  data-context="control-surface" role="visitor" aria-checked="false" command="close" commandFor="control-surface">
+	<span>Close</span>
+      </button>
+    </dialog>
+    
+    <dialog id="range-dialog">  
+      <label for="god-is-ns">
+	Vertical View
+      </label>
+      <select id="god-is--verticak-select">
+	<option>First</option>
+	<option>Second</option>
+	<option>Third</option>
+	<option>Fourth</option>
+	<option>Fifth</option>
+      </select>
+
+      <label for="god-is-ns">
+	Horizontal View
+      </label>
+      <select id="god-is--horizontal-select">
+	<option>First</option>
+	<option>Second</option>
+	<option>Third</option>
+	<option>Fourth</option>
+	<option>Fifth</option>
+      </select>
+
+      <form id="range-form" name="range-form" action="">
+	<label for="god-is-ns">
+	  Vertical Scale
+	</label>
+	<input id="god-is-ns"
+	       name="god-is-ns"
+	       type="range"
+	       list="moments"
+	       min="2" max="128"
+	       step="8" value="16"
+	       orient="vertical"
+	       writing-mode="vertical-lr"
+	       direction="ltr"/>
+	
+	<label for="god-is-ew">
+	  Horizontal Scale
+	</label>
+	<input id="god-is-ew"
+	       name="god-is-ew"
+	       type="range"
+	       list="moments"
+	       min="2" max="128"
+	       step="8" value="16"
+	       orient="horziontal" />
+	
+      </form>
+      <button commandfor="range-dialog" command="close">Close</button>
+    </dialog>
+    <script src="/socket.io/socket.io.js"></script>
+    <!-- <script src="/index.js"></script> -->
+    <script src="/broker.js"></script>
+  </body>
+</html>
