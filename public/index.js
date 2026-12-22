@@ -1,3 +1,74 @@
+// Paste at the top of your existing JS file — keeps all 4 views locked to 10000168100000000n
+const GridSync = {
+  // 17-digit fixed-width counter: [0: '1'] [1..4: '0000' outer] [5..8: '1681' page] [9..16: '00000000' inner]
+  pos: 10000168100000000n,
+  scaleMode: 'Inner', // 'Inner' (16x16) | 'Outer' (41x41 = 1681)
+  stepIndex: 1,       // 1..5 ('First' .. 'Fifth')
+  vScale: 16,
+  hScale: 16,
+
+  // Step counter cleanly without ever losing leading zeros
+  move(direction) {
+    const v = BigInt(this.vScale);
+    const h = BigInt(this.hScale);
+    const mult = this.scaleMode === 'Outer' ? 100000000n : 1n;
+
+    if (direction === 'North') this.pos -= h * mult;
+    if (direction === 'South') this.pos += h * mult;
+    if (direction === 'West')  this.pos -= 1n * mult;
+    if (direction === 'East')  this.pos += 1n * mult;
+    this.broadcast();
+  },
+
+  // Slice the 17-digit counter into exact fixed-width fields for the 4 views
+  readSlices() {
+    const str = this.pos.toString().padStart(17, '0');
+    return {
+      full:  str,                // '10000168100000000' (never changes width)
+      outer: str.slice(1, 5),    // '0000' (Outer / Worker view)
+      page:  str.slice(5, 9),    // '1681' (Center page hinge: 1680 | 1681 | 1682)
+      inner: str.slice(9, 17),   // '00000000' (Inner / Main view)
+      row:   Number(this.pos % BigInt(this.vScale)), // Vertical View row (0..15)
+      col:   Number(this.pos % BigInt(this.hScale)), // Horizontal View col (0..15)
+    };
+  },
+
+  // Update all 4 views + send to Worker in one pass
+  broadcast() {
+    const s = this.readSlices();
+    // 1. Update Main Canvas (Inner view)
+    const mainCanvas = document.getElementById('main-control-canvas');
+    if (mainCanvas) {
+      const ctx = mainCanvas.getContext('2d');
+      ctx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
+      ctx.font = '14px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`MAIN [${this.scaleMode}] ${s.full}`, mainCanvas.width / 2, 24);
+      ctx.fillText(`Page: ${s.page} | Inner: ${s.inner} | Step: ${this.stepIndex}/5`, mainCanvas.width / 2, mainCanvas.height / 2);
+    }
+
+    // 2. Forward exact slice to Worker Canvas (Outer view)
+    if (typeof worker !== 'undefined') {
+      worker.postMessage({ type: 'SYNC_VIEW', slices: s, scaleMode: this.scaleMode });
+    }
+
+    // 3. Draw row/col crosshairs on Vertical (#c1) and Horizontal (#c2) canvases
+    const c1 = document.getElementById('c1');
+    if (c1) {
+      const ctx1 = c1.getContext('2d');
+      ctx1.clearRect(0, 0, c1.width, c1.height);
+      ctx1.fillText(`VERT row=${s.row}/${this.vScale} [${s.page}]`, 10, 20);
+    }
+    const c2 = document.getElementById('c2');
+    if (c2) {
+      const ctx2 = c2.getContext('2d');
+      ctx2.clearRect(0, 0, c2.width, c2.height);
+      ctx2.fillText(`HORIZ col=${s.col}/${this.hScale} [${s.outer}]`, 10, 20);
+    }
+  }
+};
+
+
 class Compiler {
     // Create a counter for Canvas A
     counter = 0;
