@@ -1,0 +1,17 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+      "rootDir": "src/server",
+      "outDir": "dist/server",
+      "target": "esnext",
+      "module": "nodenext", // Retaining CommonJS for server-side
+      "moduleResolution": "node", // Use node module resolution for server-side
+
+      "lib": ["esnext"],
+    "types": ["node"],
+    // and npm install -D @types/node
+
+    },
+    "include": ["src/server/**/*"]
+}
+  

@@ -3,8 +3,8 @@
 
 <head>
 	<meta name="viewport" content="width=device-width,initial-scale=1.0">
-	<script src="//cdn.jsdelivr.net/npm/eruda"></script>
-	<script>eruda.init();</script>
+	<!-- <script src="//cdn.jsdelivr.net/npm/eruda"></script> -->
+	<!-- <script>eruda.init();</script> -->
 	<title>Godd Is ____?</title>
 	<link rel="stylesheet" href="styles.css">
 </head>
@@ -22,7 +22,6 @@
 		</label>
 	</fieldset>
 	<header aria-busy="true" aria-describedby="progress-bar">
-
 		<h1>God Is ____?</h1>
 		<p>A device to map descriptions of the word God
 			<output id="value"></output>
@@ -170,59 +169,8 @@
 		<button commandfor="range-dialog" command="close">Close</button>
 	</dialog>
 	<script src="/socket.io/socket.io.js"></script>
-	<script>
-		// Derived labels for "God [Is|Of|Was] [K_k|K_u|U_k|U_u]?"
-		const VariantModel = {
-			tense: 'Is',       // 'Is' (Square) | 'Of' (Triangle) | 'Was' (0-Sphere {c-r, c+r})
-			quadrant: 'K_k',   // 'K_k' | 'K_u' | 'U_k' | 'U_u'
-			step: 1,           // 1..5 ('First' .. 'Fifth' -> digits of 1/41 = 02439)
-
-			// Map cardinal directions to the 4 knowledge quadrants & Dali-Cross arms
-			cardinalMap: {
-				North: { quad: 'K_k', arm: 'Uu', desc: 'Known Knowns (1,1)' },
-				East: { quad: 'K_u', arm: 'Rr', desc: 'Known Unknowns (1,0)' },
-				West: { quad: 'U_k', arm: 'Ll', desc: 'Unknown Knowns (0,1)' },
-				South: { quad: 'U_u', arm: 'Dd', desc: 'Unknown Unknowns (0,0)' },
-			},
-
-			// Map tense variant to geometry & 10000168100000000n carry state
-			tenseMap: {
-				Was: { shape: '0-Sphere {c-r, c+r}', carry: 'n-1 (1680)', base: 10000168099999999n },
-				Is: { shape: 'Square (4-Quadrant)', carry: 'n   (1681)', base: 10000168100000000n },
-				Of: { shape: 'Triangle (3-Rank)', carry: 'n+1 (1682)', base: 10000168200000000n },
-			},
-
-			// Compute current derived title & telemetry from UI state
-			derive() {
-				const tInfo = this.tenseMap[this.tense];
-				const repetend41 = ['0', '2', '4', '3', '9']; // 5-digit period of 1/41
-				const digit = repetend41[(this.step - 1) % 5];
-
-				return {
-					headline: `God ${this.tense} ${this.quadrant}?`,
-					geometry: tInfo.shape,
-					hinge: tInfo.carry,
-					sentinel: (tInfo.base + BigInt(this.step - 1)).toString(),
-					stepDigit: `Step ${this.step}/5 (1/41 digit=${digit})`,
-				};
-			},
-
-			// Update DOM heading and status badge cleanly
-			renderUI() {
-				const d = this.derive();
-				const h1 = document.querySelector('h1');
-				if (h1) h1.textContent = d.headline;
-
-				const status = document.getElementById('status-line') || document.querySelector('p');
-				if (status) {
-					status.textContent = `${d.geometry} | ${d.hinge} | ${d.stepDigit} | ${d.sentinel}`;
-				}
-			}
-		};
-
-	</script>
 	<!-- <script src="/index.js"></script> -->
 	<!-- <script src="/broker.js"></script> -->
 </body>
-
+ 
 </html>

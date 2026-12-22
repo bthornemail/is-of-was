@@ -1,3 +1,9 @@
+body {
+    height: 100%;
+    width: 100%;
+    background-color: "rgba(0,0,0,.5)";
+}
+
 datalist {
     display: flex;
     flex-direction: column;
@@ -17,8 +23,4 @@ input[type="range"] {
 input[type="range"] {
     writing-mode: vertical-lr;
 }
-body {
-    height: 100%;
-    width: 100%;
-    background-color: "rgba(0,0,0,.5)";
-}
+
